@@ -7,7 +7,7 @@
 /**
  * @class SovereignVault
  * @brief High-performance Searchable Symmetric Encryption (SSE) Engine.
- * Designed for Saudi Arabia's PDPL compliance and sovereign data security.
+ * Archived experiment; see README. Maintained version: PhantomEye-SSE.
  */
 class SovereignVault {
 private:
@@ -52,7 +52,7 @@ public:
         if (it != encryptedIndex.end()) {
             std::cout << "Search Status: RECORD FOUND" << std::endl;
             std::cout << "Engine Latency: " << ms << " ms" << std::endl;
-            std::cout << "Compliance: PDPL & Cybersecurity Approved" << std::endl;
+            std::cout << "Archived demo - see README" << std::endl;
         } else {
             std::cout << "Search Status: NO RESULTS" << std::endl;
         }
@@ -63,16 +63,16 @@ public:
 int main() {
     SovereignVault vault;
     // Authorized key for critical infrastructure access
-    std::string secureKey = "ARAMCO_NEOM_SOVEREIGN_KEY_2026";
+    std::string secureKey = "demo-key-change-me";
 
     // Simulating Secure Ingestion for National Projects
-    vault.addDocument(1001, {"petroleum_reserves", "cyber_defense", "vision_2030"}, secureKey);
-    vault.addDocument(1002, {"smart_grid", "neom_infrastructure", "data_sovereignty"}, secureKey);
+    vault.addDocument(1001, {"quarterly_report", "security_audit", "roadmap"}, secureKey);
+    vault.addDocument(1002, {"smart_grid", "office_network", "data_retention"}, secureKey);
 
     std::cout << ">> Launching SovereignVault Encrypted Engine..." << std::endl;
     
     // Executing high-speed search
-    vault.search("petroleum_reserves", secureKey);
+    vault.search("quarterly_report", secureKey);
 
     return 0;
 }

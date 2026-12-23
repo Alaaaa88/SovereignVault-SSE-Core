@@ -1,34 +1,17 @@
-# SovereignVault: High-Performance SSE Core 🇸🇦
+# SovereignVault-SSE-Core (archived)
 
-> **Implementation:** To see this core engine in action within a searchable symmetric encryption (SSE) framework, check out [PhantomEye-SSE](https://github.com/Alaaaa88/PhantomEye-SSE).
+This repository is archived and no longer maintained. I'm keeping it public as a record of an early experiment, not as something to build on.
 
-A specialized **Searchable Symmetric Encryption (SSE)** engine implemented in C++, designed for high-frequency data environments requiring strict privacy and sub-microsecond latency.
+## What this was
 
-## 🚀 Performance & Benchmarks
-In a controlled environment (GitHub Codespaces), the engine achieved the following results:
-- **Search Latency:** ~0.000631 ms
-- **Time Complexity:** O(1) for search operations via Hash-based indexing.
-- **Optimization:** Compiled with `-O3` flags for maximum execution efficiency.
+A small native C++ experiment in blind-token lookup: a single `main.cpp` that maps token strings to document IDs in a `std::unordered_map`, indexes two hardcoded sample documents, and times one lookup with `std::chrono`. The token generation was a placeholder string concatenation, not a real hash or HMAC — the idea was to sketch the shape of searchable encryption, not to implement it securely.
 
-## 🛡️ Security Architecture
-The system implements a **Blind Indexing** approach:
-1. **Data Sovereignty:** Keywords are transformed into unique "Blind Tokens" before indexing.
-2. **Zero-Knowledge Search:** The server/database performs matching on tokens without having access to the raw underlying data.
-3. **PDPL Alignment:** Designed to meet the technical requirements of the Saudi Personal Data Protection Law regarding data minimization and encryption.
+## Where the work continued
 
-## 🏗️ Potential Applications
-- **Critical Infrastructure (Aramco):** Real-time monitoring of encrypted sensor data.
-- **Smart Cities (NEOM):** Scalable, privacy-preserving data indexing for urban intelligence.
-- **National Security (SDAIA):** Enabling secure search across sensitive national datasets.
+The maintained implementation is [PhantomEye-SSE](https://github.com/Alaaaa88/PhantomEye-SSE). That's where I document the actual design, threat model, and what the scheme leaks — start there if you're interested in this direction.
 
-## 🛠️ Tech Stack
-- **Language:** C++17/20
-- **Data Structures:** Optimized `std::unordered_map` for constant-time lookups.
-- **Timing:** `std::chrono` high-resolution clock for nanosecond precision.
+## A note on the earlier claims
 
----
-**Developed by Alaa Aljohani** 
+Earlier versions of this README quoted a specific search latency and described the search as "zero-knowledge." Those numbers came from a single timed run in a demo, with no benchmark methodology behind them, and the privacy wording overstated what this code did. Please don't rely on either claim.
 
-https://github.com/user-attachments/assets/29ed22d5-3bcd-4c52-ba16-38d0d0fc52a4
-
-*Dedicated to building high-performance, sovereign technology for Saudi Arabia's Vision 2030.*
+— Alaa Aljohani
